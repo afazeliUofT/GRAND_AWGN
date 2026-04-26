@@ -1,0 +1,838 @@
+============================================================
+Job ID:        21489128
+Node:          fc30548
+CPUs/task:     64
+Submit dir:    /scratch/rsadve1/20260131_FeatureRich_5G_long
+Start time:    Sun Feb  1 21:11:50 PST 2026
+============================================================
+---- module list ----
+
+Currently Loaded Modules:
+  1) CCconfig              10) openmpi/4.1.5                (m)
+  2) gentoo/2023      (S)  11) flexiblas/3.3.1
+  3) gcccore/.12.3    (H)  12) aocl-blas/5.1
+  4) gcc/12.3         (t)  13) aocl-lapack/5.1
+  5) hwloc/2.9.1           14) StdEnv/2023                  (S)
+  6) ucx/1.14.1            15) python/3.11 -> python/3.11.5 (t)
+  7) libfabric/1.18.0      16) ipykernel/2024a
+  8) pmix/4.2.4            17) scipy-stack/2024a            (math)
+  9) ucc/1.2.0
+
+  Where:
+   H:     Hidden Module
+   S:     Module is Sticky, requires --force to unload or purge
+   m:     MPI implementations / Implémentations MPI
+   math:  Mathematical libraries / Bibliothèques mathématiques
+   t:     Tools for development / Outils de développement
+
+ 
+
+---------------------
+Python executable: /cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcccore/python/3.11.5/bin/python
+Python 3.11.5
+Looking in links: /cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo2023/x86-64-v4, /cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo2023/x86-64-v3, /cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo2023/generic, /cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic
+Requirement already satisfied: pip in ./venv/lib/python3.11/site-packages (23.2.1)
+Collecting pip
+  Obtaining dependency information for pip from https://files.pythonhosted.org/packages/69/00/5ac7aa77688ec4d34148b423d34dc0c9bc4febe0d872a9a1ad9860b2f6f1/pip-26.0-py3-none-any.whl.metadata
+  Downloading pip-26.0-py3-none-any.whl.metadata (4.7 kB)
+Downloading pip-26.0-py3-none-any.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 60.8 MB/s eta 0:00:00
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 23.2.1
+    Uninstalling pip-23.2.1:
+      Successfully uninstalled pip-23.2.1
+Successfully installed pip-26.0
+Looking in links: /cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo2023/x86-64-v4, /cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo2023/x86-64-v3, /cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo2023/generic, /cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic
+Processing /cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo2023/generic/numba-0.62.1+computecanada-cp311-cp311-linux_x86_64.whl
+Processing /cvmfs/soft.computecanada.ca/custom/python/wheelhouse/generic/joblib-1.5.3+computecanada-py3-none-any.whl
+Processing /cvmfs/soft.computecanada.ca/custom/python/wheelhouse/gentoo2023/x86-64-v3/llvmlite-0.45.1+computecanada-cp311-cp311-linux_x86_64.whl (from numba)
+Requirement already satisfied: numpy<2.4,>=1.22 in /cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/Compiler/gcccore/scipy-stack/2024a/lib/python3.11/site-packages (from numba) (1.26.4+computecanada)
+Installing collected packages: llvmlite, joblib, numba
+
+Successfully installed joblib-1.5.3+computecanada llvmlite-0.45.1+computecanada numba-0.62.1+computecanada
+
+==================== RUN: SYSTEMATIC LDPC (HW4 style) ====================
+Numba threads: 64
+Interleaver name: random_perm_seed2025_N8448
+First 10 pattern indices:       [ 619 8255 7127 3957 1376  428 2299  404 1250 7869]
+First 10 inverse pattern idxs:  [5519 5223 2986 3376  518 4647 3132 4827 3094 1214]
+SimulationConfig(code=CodeConfig(code_name='5G_NR_BG1_example_N8448_R05', N=8448, K=4224, rate=0.5, H_path=None), channel=ChannelConfig(name='AWGN', snr_db=5.0), interleaver=InterleaverConfig(name='random_perm_seed2025_N8448', pattern=array([ 619, 8255, 7127, ..., 8199, 2406, 6107]), inverse_pattern=array([5519, 5223, 2986, ..., 5293, 5950, 2495])), rng_seed_global=12345, snapshot_iters=[4, 8, 12, 15, 40])
+[Info] BUILD_DEFAULT_SYSTEMATIC_LDPC=0 -> skipping default systematic LDPC construction.
+Defined LDPC decoder configs for 20, 40, 100, 15 iterations (all with early stop).
+[HW model]  {'fclk_mhz': 800, 'ldpc_edges_per_cycle': 64, 'ldpc_bits_per_cycle_hd': 64, 'ldpc_iter_overhead_cycles': 20, 'grand_edges_per_cycle': 64, 'grand_checks_per_cycle': 64, 'grand_batch_overhead_cycles': 200, 'grand_abs_per_cycle': 64, 'grand_sort_elem_log2_per_cycle': 64, 'grand_cost_add_per_cycle': 64, 'grand_patsort_patlog2_per_cycle': 64, 'cluster_pair_edges_per_cycle': 0}
+[RUN_EXPERIMENTS] codes=['hw4_sys']  snr_sweep=[2.0, 2.25, 2.5, 2.75, 3.0, 3.25, 3.75]  out_dir=/scratch/rsadve1/20260131_FeatureRich_5G_long/results
+[RUN_EXPERIMENTS] mc_cfg=AdaptiveMCConfig(target_frame_errors=200, min_frames=0, max_frames=160000)
+Built systematic LDPC-style H = [A | P] for code '5G_NR_BG1_example_N8448_R05':
+ - N = 8448, K = 4224, M = 4224
+ - Info column degree target dv_info      = 3
+ - Variable degrees (all bits): min=1, max=3, mean=2.50
+ - Parity column degrees:      min=1, max=2, mean=2.00
+ - Check degrees:              min=1, max=17, mean=5.00
+Fast decoding structures prepared: 21119 edges
+[RUN_EXPERIMENTS] Built code: 5G_NR_BG1_example_N8448_R05
+[run_awgn_sweep_for_code] SNR-parallel ON: n_jobs=4, threads/worker=16, backend=loky
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc4
+SNR (dB)                      : 2.75
+Frames simulated              : 3508
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 1.029e-05
+Frame error rate (FER)        : 5.701e-02
+Avg LDPC iterations/frame     : 3.22
+Avg HW cycles/frame           : 4754.56
+Avg HW decode time/frame      : 5.94 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc8
+SNR (dB)                      : 2.75
+Frames simulated              : 58911
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 8.720e-07
+Frame error rate (FER)        : 3.395e-03
+Avg LDPC iterations/frame     : 3.29
+Avg HW cycles/frame           : 4838.77
+Avg HW decode time/frame      : 6.05 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc15
+SNR (dB)                      : 2.75
+Frames simulated              : 90335
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 5.975e-07
+Frame error rate (FER)        : 2.214e-03
+Avg LDPC iterations/frame     : 3.30
+Avg HW cycles/frame           : 4857.51
+Avg HW decode time/frame      : 6.07 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc20
+SNR (dB)                      : 2.75
+Frames simulated              : 82949
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 6.379e-07
+Frame error rate (FER)        : 2.411e-03
+Avg LDPC iterations/frame     : 3.31
+Avg HW cycles/frame           : 4879.06
+Avg HW decode time/frame      : 6.10 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc40
+SNR (dB)                      : 2.75
+Frames simulated              : 79462
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 6.554e-07
+Frame error rate (FER)        : 2.517e-03
+Avg LDPC iterations/frame     : 3.37
+Avg HW cycles/frame           : 4959.86
+Avg HW decode time/frame      : 6.20 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc100
+SNR (dB)                      : 2.75
+Frames simulated              : 75577
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 7.267e-07
+Frame error rate (FER)        : 2.646e-03
+Avg LDPC iterations/frame     : 3.53
+Avg HW cycles/frame           : 5200.19
+Avg HW decode time/frame      : 6.50 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb4
+SNR (dB)                      : 2.75
+Frames simulated              : 24728
+Final frame errors            : 200 (target=200)
+Stage-1 FER                   : 5.249e-02
+Final FER (LDPC+GRAND)        : 8.088e-03
+Avg stage-1 iters/frame       : 3.21
+Avg HW time/frame (stage-1)   : 5.92 µs
+Avg HW time/frame (GRAND)     : 0.16 µs
+Avg HW time/frame (total)     : 6.09 µs
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb8
+SNR (dB)                      : 2.75
+Frames simulated              : 160000
+Final frame errors            : 165 (target=200)
+Stage-1 FER                   : 3.288e-03
+Final FER (LDPC+GRAND)        : 1.031e-03
+Avg stage-1 iters/frame       : 3.29
+Avg HW time/frame (stage-1)   : 6.06 µs
+Avg HW time/frame (GRAND)     : 0.01 µs
+Avg HW time/frame (total)     : 6.06 µs
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb15
+SNR (dB)                      : 2.75
+Frames simulated              : 160000
+Final frame errors            : 117 (target=200)
+Stage-1 FER                   : 2.494e-03
+Final FER (LDPC+GRAND)        : 7.313e-04
+Avg stage-1 iters/frame       : 3.31
+Avg HW time/frame (stage-1)   : 6.08 µs
+Avg HW time/frame (GRAND)     : 0.00 µs
+Avg HW time/frame (total)     : 6.09 µs
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc4
+SNR (dB)                      : 2.00
+Frames simulated              : 524
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 8.720e-05
+Frame error rate (FER)        : 3.817e-01
+Avg LDPC iterations/frame     : 3.88
+Avg HW cycles/frame           : 5834.17
+Avg HW decode time/frame      : 7.29 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc8
+SNR (dB)                      : 2.00
+Frames simulated              : 13259
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 3.732e-06
+Frame error rate (FER)        : 1.508e-02
+Avg LDPC iterations/frame     : 4.42
+Avg HW cycles/frame           : 6512.46
+Avg HW decode time/frame      : 8.14 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc15
+SNR (dB)                      : 2.00
+Frames simulated              : 23415
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 2.406e-06
+Frame error rate (FER)        : 8.542e-03
+Avg LDPC iterations/frame     : 4.50
+Avg HW cycles/frame           : 6620.36
+Avg HW decode time/frame      : 8.28 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc20
+SNR (dB)                      : 2.00
+Frames simulated              : 24478
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 2.215e-06
+Frame error rate (FER)        : 8.171e-03
+Avg LDPC iterations/frame     : 4.53
+Avg HW cycles/frame           : 6674.20
+Avg HW decode time/frame      : 8.34 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc40
+SNR (dB)                      : 2.00
+Frames simulated              : 24226
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 2.365e-06
+Frame error rate (FER)        : 8.256e-03
+Avg LDPC iterations/frame     : 4.70
+Avg HW cycles/frame           : 6922.21
+Avg HW decode time/frame      : 8.65 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc100
+SNR (dB)                      : 2.00
+Frames simulated              : 23052
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 2.506e-06
+Frame error rate (FER)        : 8.676e-03
+Avg LDPC iterations/frame     : 5.24
+Avg HW cycles/frame           : 7718.60
+Avg HW decode time/frame      : 9.65 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb4
+SNR (dB)                      : 2.00
+Frames simulated              : 2465
+Final frame errors            : 200 (target=200)
+Stage-1 FER                   : 3.822e-01
+Final FER (LDPC+GRAND)        : 8.114e-02
+Avg stage-1 iters/frame       : 3.85
+Avg HW time/frame (stage-1)   : 7.25 µs
+Avg HW time/frame (GRAND)     : 2.63 µs
+Avg HW time/frame (total)     : 9.88 µs
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb8
+SNR (dB)                      : 2.00
+Frames simulated              : 41241
+Final frame errors            : 200 (target=200)
+Stage-1 FER                   : 1.566e-02
+Final FER (LDPC+GRAND)        : 4.850e-03
+Avg stage-1 iters/frame       : 4.43
+Avg HW time/frame (stage-1)   : 8.16 µs
+Avg HW time/frame (GRAND)     : 0.04 µs
+Avg HW time/frame (total)     : 8.20 µs
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb15
+SNR (dB)                      : 2.00
+Frames simulated              : 77967
+Final frame errors            : 200 (target=200)
+Stage-1 FER                   : 7.785e-03
+Final FER (LDPC+GRAND)        : 2.565e-03
+Avg stage-1 iters/frame       : 4.49
+Avg HW time/frame (stage-1)   : 8.27 µs
+Avg HW time/frame (GRAND)     : 0.02 µs
+Avg HW time/frame (total)     : 8.29 µs
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc4
+SNR (dB)                      : 3.00
+Frames simulated              : 7493
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 4.771e-06
+Frame error rate (FER)        : 2.669e-02
+Avg LDPC iterations/frame     : 2.96
+Avg HW cycles/frame           : 4359.19
+Avg HW decode time/frame      : 5.45 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc8
+SNR (dB)                      : 3.00
+Frames simulated              : 105646
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 4.627e-07
+Frame error rate (FER)        : 1.893e-03
+Avg LDPC iterations/frame     : 2.99
+Avg HW cycles/frame           : 4405.06
+Avg HW decode time/frame      : 5.51 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc15
+SNR (dB)                      : 3.00
+Frames simulated              : 134166
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 4.094e-07
+Frame error rate (FER)        : 1.491e-03
+Avg LDPC iterations/frame     : 3.00
+Avg HW cycles/frame           : 4415.64
+Avg HW decode time/frame      : 5.52 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc20
+SNR (dB)                      : 3.00
+Frames simulated              : 112283
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 4.544e-07
+Frame error rate (FER)        : 1.781e-03
+Avg LDPC iterations/frame     : 3.01
+Avg HW cycles/frame           : 4431.11
+Avg HW decode time/frame      : 5.54 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc40
+SNR (dB)                      : 3.00
+Frames simulated              : 112622
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 4.477e-07
+Frame error rate (FER)        : 1.776e-03
+Avg LDPC iterations/frame     : 3.05
+Avg HW cycles/frame           : 4485.45
+Avg HW decode time/frame      : 5.61 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc100
+SNR (dB)                      : 3.00
+Frames simulated              : 105635
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 4.919e-07
+Frame error rate (FER)        : 1.893e-03
+Avg LDPC iterations/frame     : 3.16
+Avg HW cycles/frame           : 4658.24
+Avg HW decode time/frame      : 5.82 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb4
+SNR (dB)                      : 3.00
+Frames simulated              : 61611
+Final frame errors            : 200 (target=200)
+Stage-1 FER                   : 2.699e-02
+Final FER (LDPC+GRAND)        : 3.246e-03
+Avg stage-1 iters/frame       : 2.95
+Avg HW time/frame (stage-1)   : 5.43 µs
+Avg HW time/frame (GRAND)     : 0.06 µs
+Avg HW time/frame (total)     : 5.49 µs
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb8
+SNR (dB)                      : 3.00
+Frames simulated              : 160000
+Final frame errors            : 95 (target=200)
+Stage-1 FER                   : 2.131e-03
+Final FER (LDPC+GRAND)        : 5.937e-04
+Avg stage-1 iters/frame       : 2.99
+Avg HW time/frame (stage-1)   : 5.50 µs
+Avg HW time/frame (GRAND)     : 0.00 µs
+Avg HW time/frame (total)     : 5.51 µs
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb15
+SNR (dB)                      : 3.00
+Frames simulated              : 160000
+Final frame errors            : 63 (target=200)
+Stage-1 FER                   : 1.587e-03
+Final FER (LDPC+GRAND)        : 3.938e-04
+Avg stage-1 iters/frame       : 3.00
+Avg HW time/frame (stage-1)   : 5.52 µs
+Avg HW time/frame (GRAND)     : 0.00 µs
+Avg HW time/frame (total)     : 5.52 µs
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc4
+SNR (dB)                      : 2.25
+Frames simulated              : 951
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 4.282e-05
+Frame error rate (FER)        : 2.103e-01
+Avg LDPC iterations/frame     : 3.67
+Avg HW cycles/frame           : 5471.38
+Avg HW decode time/frame      : 6.84 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc8
+SNR (dB)                      : 2.25
+Frames simulated              : 22285
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 2.199e-06
+Frame error rate (FER)        : 8.975e-03
+Avg LDPC iterations/frame     : 3.98
+Avg HW cycles/frame           : 5855.48
+Avg HW decode time/frame      : 7.32 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc15
+SNR (dB)                      : 2.25
+Frames simulated              : 35553
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 1.552e-06
+Frame error rate (FER)        : 5.625e-03
+Avg LDPC iterations/frame     : 4.02
+Avg HW cycles/frame           : 5921.86
+Avg HW decode time/frame      : 7.40 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc20
+SNR (dB)                      : 2.25
+Frames simulated              : 31960
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 1.878e-06
+Frame error rate (FER)        : 6.258e-03
+Avg LDPC iterations/frame     : 4.06
+Avg HW cycles/frame           : 5977.66
+Avg HW decode time/frame      : 7.47 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc40
+SNR (dB)                      : 2.25
+Frames simulated              : 31736
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 1.753e-06
+Frame error rate (FER)        : 6.302e-03
+Avg LDPC iterations/frame     : 4.19
+Avg HW cycles/frame           : 6168.38
+Avg HW decode time/frame      : 7.71 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc100
+SNR (dB)                      : 2.25
+Frames simulated              : 34997
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 1.539e-06
+Frame error rate (FER)        : 5.715e-03
+Avg LDPC iterations/frame     : 4.51
+Avg HW cycles/frame           : 6646.73
+Avg HW decode time/frame      : 8.31 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb4
+SNR (dB)                      : 2.25
+Frames simulated              : 5912
+Final frame errors            : 200 (target=200)
+Stage-1 FER                   : 2.030e-01
+Final FER (LDPC+GRAND)        : 3.383e-02
+Avg stage-1 iters/frame       : 3.66
+Avg HW time/frame (stage-1)   : 6.82 µs
+Avg HW time/frame (GRAND)     : 0.91 µs
+Avg HW time/frame (total)     : 7.73 µs
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb8
+SNR (dB)                      : 2.25
+Frames simulated              : 63307
+Final frame errors            : 200 (target=200)
+Stage-1 FER                   : 9.320e-03
+Final FER (LDPC+GRAND)        : 3.159e-03
+Avg stage-1 iters/frame       : 3.99
+Avg HW time/frame (stage-1)   : 7.35 µs
+Avg HW time/frame (GRAND)     : 0.02 µs
+Avg HW time/frame (total)     : 7.37 µs
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb15
+SNR (dB)                      : 2.25
+Frames simulated              : 94173
+Final frame errors            : 200 (target=200)
+Stage-1 FER                   : 5.745e-03
+Final FER (LDPC+GRAND)        : 2.124e-03
+Avg stage-1 iters/frame       : 4.03
+Avg HW time/frame (stage-1)   : 7.42 µs
+Avg HW time/frame (GRAND)     : 0.01 µs
+Avg HW time/frame (total)     : 7.43 µs
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc4
+SNR (dB)                      : 3.25
+Frames simulated              : 16696
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 1.921e-06
+Frame error rate (FER)        : 1.198e-02
+Avg LDPC iterations/frame     : 2.68
+Avg HW cycles/frame           : 3946.77
+Avg HW decode time/frame      : 4.93 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc8
+SNR (dB)                      : 3.25
+Frames simulated              : 160000
+Frame errors                  : 192 (target=200)
+Bit error rate (BER)          : 3.196e-07
+Frame error rate (FER)        : 1.200e-03
+Avg LDPC iterations/frame     : 2.70
+Avg HW cycles/frame           : 3981.09
+Avg HW decode time/frame      : 4.98 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc15
+SNR (dB)                      : 3.25
+Frames simulated              : 160000
+Frame errors                  : 187 (target=200)
+Bit error rate (BER)          : 2.937e-07
+Frame error rate (FER)        : 1.169e-03
+Avg LDPC iterations/frame     : 2.71
+Avg HW cycles/frame           : 3992.16
+Avg HW decode time/frame      : 4.99 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc20
+SNR (dB)                      : 3.25
+Frames simulated              : 160000
+Frame errors                  : 183 (target=200)
+Bit error rate (BER)          : 2.959e-07
+Frame error rate (FER)        : 1.144e-03
+Avg LDPC iterations/frame     : 2.72
+Avg HW cycles/frame           : 4000.99
+Avg HW decode time/frame      : 5.00 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc40
+SNR (dB)                      : 3.25
+Frames simulated              : 160000
+Frame errors                  : 177 (target=200)
+Bit error rate (BER)          : 2.649e-07
+Frame error rate (FER)        : 1.106e-03
+Avg LDPC iterations/frame     : 2.74
+Avg HW cycles/frame           : 4032.67
+Avg HW decode time/frame      : 5.04 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc100
+SNR (dB)                      : 3.25
+Frames simulated              : 160000
+Frame errors                  : 166 (target=200)
+Bit error rate (BER)          : 2.649e-07
+Frame error rate (FER)        : 1.038e-03
+Avg LDPC iterations/frame     : 2.80
+Avg HW cycles/frame           : 4118.56
+Avg HW decode time/frame      : 5.15 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb4
+SNR (dB)                      : 3.25
+Frames simulated              : 102802
+Final frame errors            : 200 (target=200)
+Stage-1 FER                   : 1.238e-02
+Final FER (LDPC+GRAND)        : 1.945e-03
+Avg stage-1 iters/frame       : 2.68
+Avg HW time/frame (stage-1)   : 4.94 µs
+Avg HW time/frame (GRAND)     : 0.03 µs
+Avg HW time/frame (total)     : 4.97 µs
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb8
+SNR (dB)                      : 3.25
+Frames simulated              : 160000
+Final frame errors            : 62 (target=200)
+Stage-1 FER                   : 1.162e-03
+Final FER (LDPC+GRAND)        : 3.875e-04
+Avg stage-1 iters/frame       : 2.70
+Avg HW time/frame (stage-1)   : 4.97 µs
+Avg HW time/frame (GRAND)     : 0.00 µs
+Avg HW time/frame (total)     : 4.98 µs
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb15
+SNR (dB)                      : 3.25
+Frames simulated              : 160000
+Final frame errors            : 46 (target=200)
+Stage-1 FER                   : 1.038e-03
+Final FER (LDPC+GRAND)        : 2.875e-04
+Avg stage-1 iters/frame       : 2.71
+Avg HW time/frame (stage-1)   : 4.99 µs
+Avg HW time/frame (GRAND)     : 0.00 µs
+Avg HW time/frame (total)     : 4.99 µs
+[save_awgn_results] Wrote raw results : /scratch/rsadve1/20260131_FeatureRich_5G_long/results/awgn_5G_NR_BG1_example_N8448_R05_hw_20260202-084810_raw.pkl
+[save_awgn_results] Wrote mean summary: /scratch/rsadve1/20260131_FeatureRich_5G_long/results/awgn_5G_NR_BG1_example_N8448_R05_hw_20260202-084810_summary.csv
+[save_awgn_results] Wrote tails summary: /scratch/rsadve1/20260131_FeatureRich_5G_long/results/awgn_5G_NR_BG1_example_N8448_R05_hw_20260202-084810_summary_tails.csv
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc4
+SNR (dB)                      : 2.50
+Frames simulated              : 1860
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 1.928e-05
+Frame error rate (FER)        : 1.075e-01
+Avg LDPC iterations/frame     : 3.44
+Avg HW cycles/frame           : 5103.60
+Avg HW decode time/frame      : 6.38 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc8
+SNR (dB)                      : 2.50
+Frames simulated              : 41330
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 1.240e-06
+Frame error rate (FER)        : 4.839e-03
+Avg LDPC iterations/frame     : 3.61
+Avg HW cycles/frame           : 5320.63
+Avg HW decode time/frame      : 6.65 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc15
+SNR (dB)                      : 2.50
+Frames simulated              : 47704
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 1.141e-06
+Frame error rate (FER)        : 4.193e-03
+Avg LDPC iterations/frame     : 3.64
+Avg HW cycles/frame           : 5357.29
+Avg HW decode time/frame      : 6.70 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc20
+SNR (dB)                      : 2.50
+Frames simulated              : 53613
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 1.013e-06
+Frame error rate (FER)        : 3.730e-03
+Avg LDPC iterations/frame     : 3.66
+Avg HW cycles/frame           : 5385.77
+Avg HW decode time/frame      : 6.73 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc40
+SNR (dB)                      : 2.50
+Frames simulated              : 58623
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 9.208e-07
+Frame error rate (FER)        : 3.412e-03
+Avg LDPC iterations/frame     : 3.72
+Avg HW cycles/frame           : 5469.75
+Avg HW decode time/frame      : 6.84 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc100
+SNR (dB)                      : 2.50
+Frames simulated              : 53395
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 1.082e-06
+Frame error rate (FER)        : 3.746e-03
+Avg LDPC iterations/frame     : 3.95
+Avg HW cycles/frame           : 5822.05
+Avg HW decode time/frame      : 7.28 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb4
+SNR (dB)                      : 2.50
+Frames simulated              : 11989
+Final frame errors            : 200 (target=200)
+Stage-1 FER                   : 1.121e-01
+Final FER (LDPC+GRAND)        : 1.668e-02
+Avg stage-1 iters/frame       : 3.45
+Avg HW time/frame (stage-1)   : 6.39 µs
+Avg HW time/frame (GRAND)     : 0.36 µs
+Avg HW time/frame (total)     : 6.75 µs
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb8
+SNR (dB)                      : 2.50
+Frames simulated              : 124371
+Final frame errors            : 200 (target=200)
+Stage-1 FER                   : 5.009e-03
+Final FER (LDPC+GRAND)        : 1.608e-03
+Avg stage-1 iters/frame       : 3.61
+Avg HW time/frame (stage-1)   : 6.64 µs
+Avg HW time/frame (GRAND)     : 0.01 µs
+Avg HW time/frame (total)     : 6.65 µs
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb15
+SNR (dB)                      : 2.50
+Frames simulated              : 160000
+Final frame errors            : 179 (target=200)
+Stage-1 FER                   : 3.681e-03
+Final FER (LDPC+GRAND)        : 1.119e-03
+Avg stage-1 iters/frame       : 3.63
+Avg HW time/frame (stage-1)   : 6.69 µs
+Avg HW time/frame (GRAND)     : 0.01 µs
+Avg HW time/frame (total)     : 6.70 µs
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc4
+SNR (dB)                      : 3.75
+Frames simulated              : 66265
+Frame errors                  : 200 (target=200)
+Bit error rate (BER)          : 5.091e-07
+Frame error rate (FER)        : 3.018e-03
+Avg LDPC iterations/frame     : 2.27
+Avg HW cycles/frame           : 3335.25
+Avg HW decode time/frame      : 4.17 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc8
+SNR (dB)                      : 3.75
+Frames simulated              : 160000
+Frame errors                  : 77 (target=200)
+Bit error rate (BER)          : 1.369e-07
+Frame error rate (FER)        : 4.813e-04
+Avg LDPC iterations/frame     : 2.27
+Avg HW cycles/frame           : 3342.75
+Avg HW decode time/frame      : 4.18 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc15
+SNR (dB)                      : 3.75
+Frames simulated              : 160000
+Frame errors                  : 61 (target=200)
+Bit error rate (BER)          : 9.396e-08
+Frame error rate (FER)        : 3.813e-04
+Avg LDPC iterations/frame     : 2.27
+Avg HW cycles/frame           : 3348.03
+Avg HW decode time/frame      : 4.19 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc20
+SNR (dB)                      : 3.75
+Frames simulated              : 160000
+Frame errors                  : 71 (target=200)
+Bit error rate (BER)          : 1.147e-07
+Frame error rate (FER)        : 4.438e-04
+Avg LDPC iterations/frame     : 2.28
+Avg HW cycles/frame           : 3350.78
+Avg HW decode time/frame      : 4.19 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc40
+SNR (dB)                      : 3.75
+Frames simulated              : 160000
+Frame errors                  : 74 (target=200)
+Bit error rate (BER)          : 1.272e-07
+Frame error rate (FER)        : 4.625e-04
+Avg LDPC iterations/frame     : 2.29
+Avg HW cycles/frame           : 3364.20
+Avg HW decode time/frame      : 4.21 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive LDPC-only Monte-Carlo (AWGN) ===
+Decoder label                 : ldpc100
+SNR (dB)                      : 3.75
+Frames simulated              : 160000
+Frame errors                  : 62 (target=200)
+Bit error rate (BER)          : 9.766e-08
+Frame error rate (FER)        : 3.875e-04
+Avg LDPC iterations/frame     : 2.31
+Avg HW cycles/frame           : 3394.91
+Avg HW decode time/frame      : 4.24 µs
+HW model (fclk_mhz)            : 800.0 MHz
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb4
+SNR (dB)                      : 3.75
+Frames simulated              : 160000
+Final frame errors            : 79 (target=200)
+Stage-1 FER                   : 2.875e-03
+Final FER (LDPC+GRAND)        : 4.938e-04
+Avg stage-1 iters/frame       : 2.26
+Avg HW time/frame (stage-1)   : 4.17 µs
+Avg HW time/frame (GRAND)     : 0.01 µs
+Avg HW time/frame (total)     : 4.17 µs
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb8
+SNR (dB)                      : 3.75
+Frames simulated              : 160000
+Final frame errors            : 21 (target=200)
+Stage-1 FER                   : 4.250e-04
+Final FER (LDPC+GRAND)        : 1.312e-04
+Avg stage-1 iters/frame       : 2.27
+Avg HW time/frame (stage-1)   : 4.18 µs
+Avg HW time/frame (GRAND)     : 0.00 µs
+Avg HW time/frame (total)     : 4.18 µs
+
+=== Adaptive HYBRID Monte-Carlo (AWGN) ===
+Decoder label                 : hyb15
+SNR (dB)                      : 3.75
+Frames simulated              : 160000
+Final frame errors            : 17 (target=200)
+Stage-1 FER                   : 3.375e-04
+Final FER (LDPC+GRAND)        : 1.062e-04
+Avg stage-1 iters/frame       : 2.27
+Avg HW time/frame (stage-1)   : 4.18 µs
+Avg HW time/frame (GRAND)     : 0.00 µs
+Avg HW time/frame (total)     : 4.18 µs
+
+============================================================
+Done. End time: Mon Feb  2 08:48:10 PST 2026
+Results are in: /scratch/rsadve1/20260131_FeatureRich_5G_long/results
+============================================================
